@@ -1,0 +1,280 @@
+.habit-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  margin-bottom: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s ease;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.habit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+.habit-card.completed::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--success-color);
+  border-radius: 12px 0 0 12px;
+}
+
+.habit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.habit-name-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.habit-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.complete-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white;
+  padding: 0;
+}
+
+.complete-btn.active {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.checkmark {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.streak-badge {
+  background-color: var(--bg-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.streak-badge.active {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+  opacity: 1;
+}
+
+[data-theme='dark'] .streak-badge.active {
+  background-color: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.remove-btn:hover {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+[data-theme='dark'] .remove-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.weekly-tracker {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.day-circle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.day-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.day-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+  color: white;
+}
+
+.day-circle.completed {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.day-circle.today {
+  border-color: var(--primary-color);
+}
+
+.day-circle.today.completed {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.day-circle:hover {
+  transform: scale(1.1);
+}
+
+.small-check {
+  font-size: 1rem;
+}
+
+/* Category Badges */
+.habit-title-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.category-badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Base Category Colors */
+.category-health .category-badge { background-color: #dcfce7; color: #166534; }
+.category-work .category-badge { background-color: #e0e7ff; color: #3730a3; }
+.category-learning .category-badge { background-color: #fef08a; color: #854d0e; }
+.category-fitness .category-badge { background-color: #ffedd5; color: #c2410c; }
+.category-general .category-badge { background-color: #f1f5f9; color: #475569; }
+
+[data-theme='dark'] .category-health .category-badge { background-color: rgba(34, 197, 94, 0.2); color: #86efac; }
+[data-theme='dark'] .category-work .category-badge { background-color: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+[data-theme='dark'] .category-learning .category-badge { background-color: rgba(234, 179, 8, 0.2); color: #fde047; }
+[data-theme='dark'] .category-fitness .category-badge { background-color: rgba(249, 115, 22, 0.2); color: #fdba74; }
+[data-theme='dark'] .category-general .category-badge { background-color: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+
+/* Optional border-top highlight based on category */
+.habit-card.category-health { border-top: 3px solid #22c55e; }
+.habit-card.category-work { border-top: 3px solid #6366f1; }
+.habit-card.category-learning { border-top: 3px solid #eab308; }
+.habit-card.category-fitness { border-top: 3px solid #f97316; }
+
+/* Notes UI */
+.note-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.note-toggle-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.note-input-container {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  animation: slideDown 0.3s ease;
+}
+
+.note-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.save-note-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.has-note-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
